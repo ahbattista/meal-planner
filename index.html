@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Dinners">
+  <meta name="theme-color" content="#2f6f4f">
+  <title>Our Meal Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Our Meal Planner</h1>
+    <p class="subtitle">No oven needed · shop Wednesdays</p>
+  </header>
+
+  <main>
+    <!-- 1. This week's dinners -->
+    <section>
+      <div class="section-head">
+        <h2>This week's dinners</h2>
+        <p id="plan-summary" class="muted"></p>
+      </div>
+      <button id="plan-btn" class="btn big">🎲 Plan My Week</button>
+      <div id="plan" class="cards"></div>
+      <button id="add-dinner" class="btn ghost full" hidden>+ Add another dinner</button>
+    </section>
+
+    <!-- 2. Grocery list -->
+    <section>
+      <div class="section-head">
+        <h2>Grocery list</h2>
+        <button id="copy-btn" class="btn small" hidden>📋 Copy list</button>
+      </div>
+      <p class="muted hint">Tap an item to cross it off. Crossed-off items are left out when you copy.</p>
+      <div id="grocery"></div>
+    </section>
+
+    <!-- 5. Add a recipe -->
+    <section>
+      <h2>Add a new recipe</h2>
+      <form id="recipe-form" class="form">
+        <label>Meal name
+          <input name="name" required placeholder="e.g. Turkey meatballs">
+        </label>
+        <label>Recipe link
+          <input name="link" type="url" inputmode="url" placeholder="Paste the link here">
+        </label>
+        <div class="row">
+          <label>Kind of meal
+            <select name="type">
+              <option value="favorite">Favorite</option>
+              <option value="batch">Big batch</option>
+              <option value="quick" selected>Quick night</option>
+              <option value="prep">Prep-ahead</option>
+              <option value="try">Want to try</option>
+              <option value="special">Special occasion</option>
+            </select>
+          </label>
+          <label>Lasts
+            <select name="nights">
+              <option value="1">1 night</option>
+              <option value="2">2 nights</option>
+              <option value="3">3 nights</option>
+            </select>
+          </label>
+        </div>
+        <label>Ingredients <span class="muted">(optional, one per line)</span>
+          <textarea name="ingredients" rows="4" placeholder="1 lb ground turkey&#10;1 jar marinara&#10;1 bag spinach"></textarea>
+        </label>
+        <label>Buy them at
+          <select name="store">
+            <option>Aldi</option>
+            <option>Super King</option>
+            <option>Costco</option>
+          </select>
+        </label>
+        <button type="submit" class="btn full">Save recipe</button>
+      </form>
+    </section>
+
+    <!-- All meals -->
+    <section>
+      <h2>All our meals</h2>
+      <p class="muted hint">👍 = we loved it, so it gets picked more often.</p>
+      <div id="all-meals" class="cards"></div>
+    </section>
+  </main>
+
+  <!-- Pop-up for swapping a meal -->
+  <dialog id="picker">
+    <div class="picker-head">
+      <h2 id="picker-title">Swap meal</h2>
+      <button id="picker-close" class="btn small ghost" aria-label="Close">✕</button>
+    </div>
+    <button id="picker-surprise" class="btn full">🎲 Surprise me</button>
+    <div id="picker-list"></div>
+    <button id="picker-remove" class="btn ghost full danger">Remove this dinner</button>
+  </dialog>
+
+  <script src="meals.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

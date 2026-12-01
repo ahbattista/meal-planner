@@ -1,0 +1,293 @@
+// ============================================================
+//  OUR MEALS
+//  Edit this file to change the built-in meals and ingredients.
+//
+//  type:   "favorite" | "batch" | "quick" | "prep" | "try" | "special"
+//  nights: how many dinners one cook covers (big batch = 2–3)
+//  cook:   which appliances it uses (we have no oven!)
+//  store:  "Aldi" | "Super King" | "Costco" | "Pantry"
+//          ("Pantry" = things we usually already have — check before shopping)
+//  Use the SAME name and unit for an item across meals so the
+//  grocery list can add them together.
+// ============================================================
+
+const BUILT_IN_MEALS = [
+  // ---------- FAVORITES ----------
+  {
+    id: "cava-bowls",
+    name: "CAVA-style chicken bowls",
+    type: "favorite",
+    nights: 2,
+    cook: "Air fryer + Instant Pot",
+    how: "Marinate thighs in lemon, garlic, cumin, paprika & oregano; air fry 400°F ~14 min. Rice in the Instant Pot. Build bowls with greens, hummus, veggies, feta, and a quick yogurt-cucumber sauce.",
+    ingredients: [
+      { name: "Chicken thighs, boneless", amt: 2, unit: "lb", store: "Costco" },
+      { name: "Brown or basmati rice", amt: 1.5, unit: "cups", store: "Pantry" },
+      { name: "Romaine or mixed greens", amt: 1, unit: "bag", store: "Aldi" },
+      { name: "Hummus", amt: 1, unit: "tub", store: "Aldi" },
+      { name: "Feta cheese", amt: 1, unit: "container", store: "Aldi" },
+      { name: "Plain Greek yogurt", amt: 1, unit: "small tub", store: "Aldi" },
+      { name: "Cucumber", amt: 2, unit: "", store: "Super King" },
+      { name: "Cherry tomatoes", amt: 1, unit: "pint", store: "Super King" },
+      { name: "Red onion", amt: 1, unit: "", store: "Super King" },
+      { name: "Kalamata olives", amt: 1, unit: "jar", store: "Super King" },
+      { name: "Pita bread", amt: 1, unit: "pack", store: "Super King" },
+      { name: "Lemons", amt: 2, unit: "", store: "Super King" },
+      { name: "Garlic", amt: 1, unit: "head", store: "Super King" },
+      { name: "Cumin, paprika, oregano", amt: null, unit: "", store: "Pantry" },
+      { name: "Olive oil", amt: null, unit: "", store: "Pantry" },
+    ],
+  },
+  {
+    id: "grilled-chicken-veg",
+    name: "Grilled chicken + veggies",
+    type: "favorite",
+    nights: 1,
+    cook: "Hot plate (grill pan) + air fryer",
+    how: "Pound chicken thin, season, and sear in a grill pan 5–6 min per side. Toss veggies in oil and Italian seasoning; air fry 400°F ~12 min. Serve over quinoa (Instant Pot, 1 min high pressure).",
+    ingredients: [
+      { name: "Chicken breasts", amt: 1.5, unit: "lb", store: "Costco" },
+      { name: "Zucchini", amt: 2, unit: "", store: "Super King" },
+      { name: "Bell peppers", amt: 2, unit: "", store: "Super King" },
+      { name: "Broccoli crowns", amt: 1, unit: "lb", store: "Super King" },
+      { name: "Red onion", amt: 1, unit: "", store: "Super King" },
+      { name: "Lemons", amt: 1, unit: "", store: "Super King" },
+      { name: "Garlic", amt: 0.5, unit: "head", store: "Super King" },
+      { name: "Quinoa", amt: 1, unit: "bag", store: "Aldi" },
+      { name: "Italian seasoning", amt: null, unit: "", store: "Pantry" },
+      { name: "Olive oil", amt: null, unit: "", store: "Pantry" },
+    ],
+  },
+  {
+    id: "chicken-parm",
+    name: "Air-fryer chicken parm",
+    type: "favorite",
+    nights: 1,
+    cook: "Air fryer + hot plate",
+    how: "Dip cutlets in egg, then panko + parmesan. Air fry 380°F ~10 min, flip, top with marinara + mozzarella, 2–3 more min. Boil whole-wheat spaghetti on the hot plate; side salad.",
+    ingredients: [
+      { name: "Chicken breasts", amt: 1.5, unit: "lb", store: "Costco" },
+      { name: "Eggs", amt: 2, unit: "", store: "Aldi" },
+      { name: "Panko breadcrumbs", amt: 1, unit: "box", store: "Aldi" },
+      { name: "Grated parmesan", amt: 1, unit: "container", store: "Aldi" },
+      { name: "Shredded mozzarella", amt: 1, unit: "bag", store: "Aldi" },
+      { name: "Marinara sauce", amt: 1, unit: "jar", store: "Aldi" },
+      { name: "Whole-wheat spaghetti", amt: 1, unit: "box", store: "Aldi" },
+      { name: "Spring mix", amt: 1, unit: "bag", store: "Aldi" },
+      { name: "Italian seasoning", amt: null, unit: "", store: "Pantry" },
+    ],
+  },
+
+  // ---------- BIG BATCH ----------
+  {
+    id: "japanese-curry",
+    name: "Japanese curry",
+    type: "batch",
+    nights: 3,
+    cook: "Instant Pot",
+    how: "Sauté onion, chicken, garlic & ginger on Sauté. Add carrots, potatoes, grated apple, 4 cups water. High pressure 8 min, quick release. Stir in curry roux on Sauté until thick. Serve over rice.",
+    ingredients: [
+      { name: "Chicken thighs, boneless", amt: 2, unit: "lb", store: "Costco" },
+      { name: "Japanese curry roux (Golden Curry)", amt: 1, unit: "box", store: "Super King" },
+      { name: "Yellow onions", amt: 2, unit: "", store: "Super King" },
+      { name: "Carrots", amt: 1, unit: "bag", store: "Aldi" },
+      { name: "Yukon gold potatoes", amt: 1, unit: "bag (3 lb)", store: "Aldi" },
+      { name: "Apple", amt: 1, unit: "", store: "Super King" },
+      { name: "Fresh ginger", amt: 1, unit: "knob", store: "Super King" },
+      { name: "Garlic", amt: 0.5, unit: "head", store: "Super King" },
+      { name: "Brown or basmati rice", amt: 2, unit: "cups", store: "Pantry" },
+    ],
+  },
+  {
+    id: "chicken-chili",
+    name: "Chicken chili (Instant Pot)",
+    type: "batch",
+    nights: 3,
+    cook: "Instant Pot",
+    how: "Sauté onion, pepper, jalapeño & garlic. Add whole chicken breasts, broth, beans, tomatoes, chiles, spices. High pressure 12 min, natural release 10. Shred chicken, stir in corn. Top with avocado, yogurt, cheese, cilantro.",
+    ingredients: [
+      { name: "Chicken breasts", amt: 2, unit: "lb", store: "Costco" },
+      { name: "Canned white or black beans", amt: 2, unit: "can", store: "Aldi" },
+      { name: "Fire-roasted diced tomatoes", amt: 1, unit: "can", store: "Aldi" },
+      { name: "Diced green chiles", amt: 1, unit: "small can", store: "Aldi" },
+      { name: "Chicken broth", amt: 1, unit: "carton (32 oz)", store: "Aldi" },
+      { name: "Frozen corn", amt: 1, unit: "bag", store: "Aldi" },
+      { name: "Shredded cheddar", amt: 1, unit: "bag", store: "Aldi" },
+      { name: "Plain Greek yogurt", amt: 1, unit: "small tub", store: "Aldi" },
+      { name: "Yellow onions", amt: 1, unit: "", store: "Super King" },
+      { name: "Bell peppers", amt: 1, unit: "", store: "Super King" },
+      { name: "Jalapeños", amt: 1, unit: "", store: "Super King" },
+      { name: "Garlic", amt: 0.5, unit: "head", store: "Super King" },
+      { name: "Cilantro", amt: 1, unit: "bunch", store: "Super King" },
+      { name: "Avocados", amt: 2, unit: "", store: "Costco" },
+      { name: "Chili powder & cumin", amt: null, unit: "", store: "Pantry" },
+    ],
+  },
+  {
+    id: "meat-sauce-pasta",
+    name: "Pasta with meat sauce",
+    type: "batch",
+    nights: 2,
+    cook: "Instant Pot or hot plate",
+    how: "Brown beef with onion, garlic & mushrooms. Add marinara + crushed tomatoes and simmer 20 min (or Instant Pot: add dry pasta + 3 cups water, high pressure 4 min). Stir in spinach. Top with parmesan.",
+    ingredients: [
+      { name: "Ground beef (90/10)", amt: 1.5, unit: "lb", store: "Costco" },
+      { name: "Whole-wheat penne", amt: 1, unit: "box", store: "Aldi" },
+      { name: "Marinara sauce", amt: 1, unit: "jar", store: "Aldi" },
+      { name: "Crushed tomatoes", amt: 1, unit: "can (28 oz)", store: "Aldi" },
+      { name: "Mushrooms", amt: 8, unit: "oz", store: "Aldi" },
+      { name: "Baby spinach", amt: 1, unit: "bag", store: "Aldi" },
+      { name: "Grated parmesan", amt: 1, unit: "container", store: "Aldi" },
+      { name: "Yellow onions", amt: 1, unit: "", store: "Super King" },
+      { name: "Garlic", amt: 0.5, unit: "head", store: "Super King" },
+      { name: "Italian seasoning", amt: null, unit: "", store: "Pantry" },
+    ],
+  },
+
+  // ---------- QUICK NIGHTS ----------
+  {
+    id: "potstickers",
+    name: "Air-fryer potstickers",
+    type: "quick",
+    nights: 1,
+    cook: "Air fryer + microwave",
+    how: "Spray frozen potstickers with oil; air fry 380°F ~10–12 min, shaking halfway. Microwave edamame. Quick-sauté bok choy with garlic. Dip: soy sauce, rice vinegar, chili crisp.",
+    ingredients: [
+      { name: "Frozen potstickers", amt: 1, unit: "bag", store: "Costco" },
+      { name: "Frozen edamame", amt: 1, unit: "bag", store: "Aldi" },
+      { name: "Baby bok choy", amt: 1, unit: "lb", store: "Super King" },
+      { name: "Green onions", amt: 1, unit: "bunch", store: "Super King" },
+      { name: "Chili crisp", amt: 1, unit: "jar", store: "Super King" },
+      { name: "Soy sauce", amt: null, unit: "", store: "Pantry" },
+      { name: "Rice vinegar", amt: null, unit: "", store: "Pantry" },
+    ],
+  },
+  {
+    id: "beef-tacos",
+    name: "Ground beef tacos",
+    type: "quick",
+    nights: 1,
+    cook: "Hot plate",
+    how: "Brown beef with onion; add chili powder, cumin, garlic powder & a splash of water. Warm tortillas in a dry pan. Top with lettuce, tomato, avocado, cheese, salsa & lime. Heat beans on the side.",
+    ingredients: [
+      { name: "Ground beef (90/10)", amt: 1, unit: "lb", store: "Costco" },
+      { name: "Corn tortillas", amt: 1, unit: "pack", store: "Super King" },
+      { name: "Yellow onions", amt: 1, unit: "", store: "Super King" },
+      { name: "Roma tomatoes", amt: 2, unit: "", store: "Super King" },
+      { name: "Limes", amt: 2, unit: "", store: "Super King" },
+      { name: "Cilantro", amt: 1, unit: "bunch", store: "Super King" },
+      { name: "Romaine or mixed greens", amt: 1, unit: "bag", store: "Aldi" },
+      { name: "Shredded cheddar", amt: 1, unit: "bag", store: "Aldi" },
+      { name: "Salsa", amt: 1, unit: "jar", store: "Aldi" },
+      { name: "Canned white or black beans", amt: 1, unit: "can", store: "Aldi" },
+      { name: "Avocados", amt: 2, unit: "", store: "Costco" },
+      { name: "Chili powder & cumin", amt: null, unit: "", store: "Pantry" },
+    ],
+  },
+  {
+    id: "beef-sweet-potato",
+    name: "Ground beef + sweet potato + avocado",
+    type: "quick",
+    nights: 1,
+    cook: "Air fryer + hot plate",
+    how: "Cube sweet potatoes, toss with oil, smoked paprika & salt; air fry 400°F ~18 min. Brown beef with onion, cumin & garlic powder; wilt in spinach. Bowl it up with sliced avocado and lime.",
+    ingredients: [
+      { name: "Ground beef (90/10)", amt: 1, unit: "lb", store: "Costco" },
+      { name: "Sweet potatoes", amt: 2, unit: "lb", store: "Aldi" },
+      { name: "Baby spinach", amt: 1, unit: "bag", store: "Aldi" },
+      { name: "Avocados", amt: 2, unit: "", store: "Costco" },
+      { name: "Red onion", amt: 1, unit: "", store: "Super King" },
+      { name: "Limes", amt: 1, unit: "", store: "Super King" },
+      { name: "Smoked paprika, cumin, garlic powder", amt: null, unit: "", store: "Pantry" },
+    ],
+  },
+
+  // ---------- PREP-AHEAD ----------
+  {
+    id: "chinese-chicken-salad",
+    name: "Chinese chicken salad",
+    type: "prep",
+    nights: 2,
+    cook: "Instant Pot or air fryer",
+    how: "Cook chicken (Instant Pot 10 min with 1 cup water, or air fry 375°F ~18 min) and shred. Chop cabbages, carrots, green onion, cilantro. Dressing: rice vinegar, soy, sesame oil, honey, grated ginger. Keep dressing and crunchy toppings separate until serving.",
+    ingredients: [
+      { name: "Chicken breasts", amt: 1.5, unit: "lb", store: "Costco" },
+      { name: "Napa cabbage", amt: 1, unit: "head", store: "Super King" },
+      { name: "Red cabbage", amt: 0.5, unit: "head", store: "Super King" },
+      { name: "Shredded carrots", amt: 1, unit: "bag", store: "Aldi" },
+      { name: "Green onions", amt: 1, unit: "bunch", store: "Super King" },
+      { name: "Cilantro", amt: 1, unit: "bunch", store: "Super King" },
+      { name: "Fresh ginger", amt: 1, unit: "knob", store: "Super King" },
+      { name: "Wonton strips", amt: 1, unit: "bag", store: "Super King" },
+      { name: "Mandarin oranges", amt: 1, unit: "can", store: "Aldi" },
+      { name: "Sliced almonds", amt: 1, unit: "bag", store: "Aldi" },
+      { name: "Soy sauce", amt: null, unit: "", store: "Pantry" },
+      { name: "Rice vinegar", amt: null, unit: "", store: "Pantry" },
+      { name: "Sesame oil", amt: null, unit: "", store: "Pantry" },
+      { name: "Honey", amt: null, unit: "", store: "Pantry" },
+    ],
+  },
+
+  // ---------- WANT TO TRY ----------
+  {
+    id: "thai-broth-bowls",
+    name: "Thai-style broth bowls",
+    type: "try",
+    nights: 2,
+    cook: "Instant Pot + hot plate",
+    how: "Sauté curry paste, garlic & ginger. Add chicken thighs, broth, coconut milk, fish sauce. High pressure 8 min. Shred chicken, add mushrooms & bok choy on Sauté 3 min. Pour over rice noodles (soaked/boiled on the hot plate). Top with sprouts, basil, lime.",
+    ingredients: [
+      { name: "Chicken thighs, boneless", amt: 1.5, unit: "lb", store: "Costco" },
+      { name: "Chicken broth", amt: 2, unit: "carton (32 oz)", store: "Aldi" },
+      { name: "Coconut milk", amt: 1, unit: "can", store: "Super King" },
+      { name: "Thai red curry paste", amt: 1, unit: "jar", store: "Super King" },
+      { name: "Fish sauce", amt: 1, unit: "bottle", store: "Super King" },
+      { name: "Rice noodles", amt: 1, unit: "pack", store: "Super King" },
+      { name: "Mushrooms", amt: 8, unit: "oz", store: "Aldi" },
+      { name: "Baby bok choy", amt: 1, unit: "lb", store: "Super King" },
+      { name: "Bean sprouts", amt: 1, unit: "bag", store: "Super King" },
+      { name: "Thai basil", amt: 1, unit: "bunch", store: "Super King" },
+      { name: "Limes", amt: 2, unit: "", store: "Super King" },
+      { name: "Fresh ginger", amt: 1, unit: "knob", store: "Super King" },
+      { name: "Garlic", amt: 0.5, unit: "head", store: "Super King" },
+      { name: "Jalapeños", amt: 1, unit: "", store: "Super King" },
+    ],
+  },
+
+  // ---------- SPECIAL OCCASION ----------
+  {
+    id: "soup-dumplings",
+    name: "Pan soup dumplings",
+    type: "special",
+    nights: 1,
+    cook: "Hot plate (lidded pan)",
+    how: "Day before: set broth with gelatin in the fridge and dice it. Make a yeasted dough. Mix pork, broth jelly, ginger, green onion, soy, Shaoxing wine, sesame oil. Fill and pleat buns, pan-fry in oil, add water, cover and steam ~8 min until crisp on the bottom. Dip in black vinegar.",
+    ingredients: [
+      { name: "Ground pork", amt: 1, unit: "lb", store: "Super King" },
+      { name: "Unflavored gelatin", amt: 1, unit: "box", store: "Aldi" },
+      { name: "Chicken broth", amt: 1, unit: "carton (32 oz)", store: "Aldi" },
+      { name: "Fresh ginger", amt: 1, unit: "knob", store: "Super King" },
+      { name: "Green onions", amt: 1, unit: "bunch", store: "Super King" },
+      { name: "Shaoxing cooking wine", amt: 1, unit: "bottle", store: "Super King" },
+      { name: "Chinkiang black vinegar", amt: 1, unit: "bottle", store: "Super King" },
+      { name: "All-purpose flour", amt: null, unit: "", store: "Pantry" },
+      { name: "Instant yeast", amt: null, unit: "", store: "Pantry" },
+      { name: "Soy sauce", amt: null, unit: "", store: "Pantry" },
+      { name: "Sesame oil", amt: null, unit: "", store: "Pantry" },
+      { name: "Sesame seeds", amt: null, unit: "", store: "Pantry" },
+    ],
+  },
+];
+
+// Labels shown on the meal cards
+const TYPE_LABELS = {
+  favorite: "Favorite",
+  batch: "Big batch",
+  quick: "Quick night",
+  prep: "Prep-ahead",
+  try: "Want to try",
+  special: "Special occasion",
+};
+
+// The order stores appear on the grocery list
+const STORES = ["Aldi", "Super King", "Costco", "Pantry"];

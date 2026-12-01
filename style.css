@@ -1,0 +1,169 @@
+/* ---------- Colors (light & dark mode) ---------- */
+:root {
+  --bg: #f7f4ee;
+  --card: #ffffff;
+  --text: #24231f;
+  --muted: #6d6a62;
+  --line: #e4dfd4;
+  --accent: #2f6f4f;
+  --accent-text: #ffffff;
+  --accent-soft: #e3efe8;
+  --love: #f5b800;
+  --danger: #b3412e;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1a18;
+    --card: #252522;
+    --text: #efede6;
+    --muted: #a5a197;
+    --line: #3a3934;
+    --accent: #5fae84;
+    --accent-text: #10150f;
+    --accent-soft: #2a3a31;
+    --danger: #e0816f;
+  }
+}
+
+/* ---------- Basics ---------- */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.45;
+  -webkit-text-size-adjust: 100%;
+}
+header {
+  background: var(--accent);
+  color: var(--accent-text);
+  padding: calc(env(safe-area-inset-top) + 20px) 16px 18px;
+  text-align: center;
+}
+header h1 { margin: 0; font-size: 1.6rem; }
+.subtitle { margin: 4px 0 0; opacity: 0.85; font-size: 0.95rem; }
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 8px 16px calc(env(safe-area-inset-bottom) + 40px);
+}
+section { margin-top: 28px; }
+h2 { font-size: 1.25rem; margin: 0 0 10px; }
+.section-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap; margin-bottom: 10px;
+}
+.section-head h2 { margin: 0; }
+.muted { color: var(--muted); margin: 0; font-size: 0.9rem; }
+.hint { margin-bottom: 12px; }
+.empty {
+  color: var(--muted); text-align: center; padding: 20px;
+  border: 2px dashed var(--line); border-radius: 14px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  font: inherit; font-weight: 600;
+  background: var(--accent); color: var(--accent-text);
+  border: none; border-radius: 12px;
+  padding: 12px 18px; min-height: 44px; /* easy to tap on iPhone */
+  cursor: pointer;
+}
+.btn:active { transform: scale(0.98); }
+.btn.big { width: 100%; font-size: 1.15rem; padding: 16px; margin-bottom: 14px; }
+.btn.small { padding: 8px 14px; min-height: 38px; font-size: 0.95rem; }
+.btn.full { width: 100%; margin-top: 12px; }
+.btn.ghost { background: transparent; color: var(--accent); border: 2px solid var(--line); }
+.btn.danger { color: var(--danger); }
+
+/* ---------- Meal cards ---------- */
+.cards { display: grid; gap: 12px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+}
+.card-top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.card h3 { margin: 0 0 6px; font-size: 1.08rem; }
+.meta { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.82rem; }
+.tag {
+  background: var(--accent-soft); color: var(--text);
+  border-radius: 999px; padding: 2px 9px; font-weight: 600;
+}
+.tag-favorite { background: #fde9b0; color: #5a4300; }
+.tag-special { background: #f3dbe9; color: #63284a; }
+.cook { color: var(--muted); }
+.love {
+  flex-shrink: 0;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 2px solid var(--line); background: transparent;
+  font-size: 1.2rem; cursor: pointer;
+  filter: grayscale(1); opacity: 0.55;
+}
+.love.on { filter: none; opacity: 1; border-color: var(--love); background: rgba(245, 184, 0, 0.15); }
+details { margin-top: 10px; font-size: 0.92rem; }
+summary { color: var(--accent); cursor: pointer; font-weight: 600; }
+details p { margin: 6px 0 0; }
+.recipe-link { display: inline-block; margin-top: 8px; color: var(--accent); font-weight: 600; }
+.card-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
+.card-actions:empty { display: none; }
+.in-plan { color: var(--accent); font-weight: 600; font-size: 0.9rem; }
+
+/* ---------- Grocery list ---------- */
+.store {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 14px; padding: 6px 14px 10px; margin-bottom: 12px;
+}
+.store h3 { margin: 8px 0 4px; font-size: 1.05rem; }
+.store h3 small { color: var(--muted); font-weight: 400; font-size: 0.82rem; }
+.store ul { list-style: none; margin: 0; padding: 0; }
+.store li { border-top: 1px solid var(--line); }
+.store li:first-child { border-top: none; }
+.store label {
+  display: grid; grid-template-columns: 26px 1fr; column-gap: 8px;
+  padding: 9px 0; cursor: pointer;
+}
+.store input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent); grid-row: span 2; }
+.qty { color: var(--muted); font-weight: 400; }
+.item-name { font-weight: 600; }
+.for { color: var(--muted); font-size: 0.78rem; }
+.store label.done .item-name,
+.store label.done .for { text-decoration: line-through; opacity: 0.5; }
+
+/* ---------- Add-recipe form ---------- */
+.form {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 14px; padding: 14px; display: grid; gap: 12px;
+}
+.form label { display: grid; gap: 4px; font-weight: 600; font-size: 0.92rem; }
+.form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+input, select, textarea {
+  font: inherit; font-size: 16px; /* 16px stops iPhone from zooming in */
+  font-weight: 400;
+  width: 100%; padding: 10px 12px;
+  border: 1px solid var(--line); border-radius: 10px;
+  background: var(--bg); color: var(--text);
+}
+
+/* ---------- Swap pop-up ---------- */
+dialog {
+  width: min(560px, calc(100% - 24px));
+  max-height: 85vh;
+  border: none; border-radius: 18px; padding: 16px;
+  background: var(--card); color: var(--text);
+}
+dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
+.picker-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.picker-head h2 { margin: 0; font-size: 1.1rem; }
+#picker-list { display: grid; gap: 8px; margin-top: 12px; }
+.pick-option {
+  font: inherit; text-align: left; cursor: pointer;
+  background: var(--bg); color: var(--text);
+  border: 1px solid var(--line); border-radius: 12px;
+  padding: 10px 12px; display: grid; gap: 2px;
+}
+.pick-name { font-weight: 600; }
+.pick-meta { color: var(--muted); font-size: 0.82rem; }
