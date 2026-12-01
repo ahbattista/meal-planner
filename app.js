@@ -307,9 +307,30 @@ function addRecipe(event) {
   flash(btn, "Added! ✓");
 }
 
-function deleteRecipe(id) {
+// Ask "are you sure?" by making the button need a second tap.
+// (Pop-up confirm boxes don't work everywhere, so we do it in the page.)
+function tapAgainToConfirm(btn, question) {
+  const reset = () => {
+    clearTimeout(btn._timer);
+    delete btn.dataset.armed;
+    btn.textContent = btn.dataset.label;
+    btn.classList.remove("armed");
+  };
+  if (btn.dataset.armed) {
+    reset();
+    return true;
+  }
+  btn.dataset.armed = "1";
+  btn.dataset.label = btn.textContent;
+  btn.textContent = question;
+  btn.classList.add("armed");
+  btn._timer = setTimeout(reset, 3000);
+  return false;
+}
+
+function deleteRecipe(id, btn) {
   const meal = findMeal(id);
-  if (!meal || !confirm("Delete “" + meal.name + "”?")) return;
+  if (!meal || !tapAgainToConfirm(btn, "Tap again to delete")) return;
   state.custom = state.custom.filter((m) => m.id !== id);
   state.plan = state.plan.filter((p) => p !== id);
   delete state.loved[id];
@@ -410,8 +431,9 @@ function render() {
 }
 
 // ---------- Wiring up buttons ----------
-document.getElementById("plan-btn").addEventListener("click", () => {
-  if (state.plan.length && state.planWeek === currentWeekKey() && !confirm("Replace this week's plan with a new one?")) return;
+document.getElementById("plan-btn").addEventListener("click", (e) => {
+  const alreadyPlanned = state.plan.length && state.planWeek === currentWeekKey();
+  if (alreadyPlanned && !tapAgainToConfirm(e.currentTarget, "Tap again to replace this week's plan")) return;
   planMyWeek();
 });
 document.getElementById("add-dinner").addEventListener("click", () => openPicker(null));
@@ -432,7 +454,7 @@ document.addEventListener("click", (e) => {
     if (!state.planWeek) state.planWeek = currentWeekKey();
     save();
     render();
-  } else if (t.dataset.delete) deleteRecipe(t.dataset.delete);
+  } else if (t.dataset.delete) deleteRecipe(t.dataset.delete, t);
   else if (t.classList.contains("pick-option")) choose(t.dataset.id);
 });
 
